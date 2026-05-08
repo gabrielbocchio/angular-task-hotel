@@ -1,0 +1,85 @@
+<main class="page">
+  <h1>{{ title }}</h1>
+
+  <section class="card">
+    <h2>Aggiungi attivita</h2>
+    <form class="grid" (ngSubmit)="addTask()">
+      <label>
+        Attivita
+        <input type="text" name="title" [(ngModel)]="formTitle" placeholder="Scrivi attivita..." required />
+      </label>
+
+      <label>
+        Data
+        <input type="date" name="date" [(ngModel)]="formDate" required />
+      </label>
+
+      <label>
+        Tag (separati da virgola)
+        <input type="text" name="tags" [(ngModel)]="formTags" placeholder="lavoro, urgente, casa" />
+      </label>
+
+      <button type="submit">Aggiungi</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Calendario e filtri</h2>
+    <div class="filters">
+      <label>
+        Seleziona un giorno
+        <input type="date" name="selectedDay" [(ngModel)]="selectedDay" />
+      </label>
+
+      <button type="button" (click)="clearAllFilters()">Pulisci filtri</button>
+    </div>
+
+    <div class="tags">
+      <span>Filtra per tag:</span>
+      <button
+        type="button"
+        *ngFor="let tag of availableTags"
+        (click)="setTagFilter(tag)"
+        [class.active]="activeTag === tag"
+      >
+        #{{ tag }}
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Attivita in ordine cronologico</h2>
+
+    <p *ngIf="filteredTasks.length === 0">Nessuna attivita con i filtri correnti.</p>
+
+    <ul *ngIf="filteredTasks.length > 0" class="task-list">
+      <li *ngFor="let task of filteredTasks">
+        <div *ngIf="editingTaskId !== task.id" class="task-row">
+          <div>
+            <strong [class.done]="task.done">{{ task.title }}</strong>
+            <div class="meta">
+              <span>{{ formatDateShort(task.date) }}</span>
+              <span *ngFor="let tag of task.tags">#{{ tag }}</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" (click)="toggleDone(task.id)">
+              {{ task.done ? 'Segna non completata' : 'Segna completata' }}
+            </button>
+            <button type="button" (click)="startEdit(task)">Modifica</button>
+            <button type="button" (click)="removeTask(task.id)">Elimina</button>
+          </div>
+        </div>
+
+        <form *ngIf="editingTaskId === task.id" class="edit" (ngSubmit)="saveEdit()">
+          <input type="text" name="editTitle" [(ngModel)]="editTitle" required />
+          <input type="date" name="editDate" [(ngModel)]="editDate" required />
+          <input type="text" name="editTags" [(ngModel)]="editTags" />
+          <button type="submit">Salva</button>
+          <button type="button" (click)="cancelEdit()">Annulla</button>
+        </form>
+      </li>
+    </ul>
+  </section>
+</main>
