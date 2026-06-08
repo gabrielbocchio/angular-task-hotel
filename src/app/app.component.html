@@ -1,6 +1,9 @@
 <main class="page">
-  <h1>{{ title }}</h1>
-  <p class="storage-note">{{ storageBadge }}</p>
+  <header class="page-header">
+    <h1>{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+    <p class="storage-note">{{ storageBadge }}</p>
+  </header>
 
   <p *ngIf="isLoadingTasks" class="banner info">Caricamento attività…</p>
   <p *ngIf="loadError" class="banner error">{{ loadError }}</p>
@@ -9,12 +12,18 @@
     <button type="button" (click)="reloadTasksFromStorage()">Riprova caricamento</button>
   </p>
 
-  <section class="card">
-    <h2>Aggiungi attivita</h2>
+  <section class="card card-add">
+    <h2>Nuova attività</h2>
     <form class="grid" (ngSubmit)="addTask()">
       <label>
-        Attivita
-        <input type="text" name="title" [(ngModel)]="formTitle" placeholder="Scrivi attivita..." required />
+        Attività
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="formTitle"
+          placeholder="Es. conferma prenotazione, check-in camera 204..."
+          required
+        />
       </label>
 
       <label>
@@ -24,15 +33,20 @@
 
       <label>
         Tag (separati da virgola)
-        <input type="text" name="tags" [(ngModel)]="formTags" placeholder="lavoro, urgente, casa" />
+        <input
+          type="text"
+          name="tags"
+          [(ngModel)]="formTags"
+          placeholder="prenotazione, check-in, Hotel Centro, manutenzione"
+        />
       </label>
 
       <button type="submit">Aggiungi</button>
     </form>
   </section>
 
-  <section class="card">
-    <h2>Calendario e filtri</h2>
+  <section class="card card-filters">
+    <h2>Calendario prenotazioni</h2>
     <div class="filters">
       <label>
         Seleziona un giorno
@@ -55,10 +69,10 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>Attivita in ordine cronologico</h2>
+  <section class="card card-tasks">
+    <h2>Attività in ordine cronologico</h2>
 
-    <p *ngIf="filteredTasks.length === 0">Nessuna attivita con i filtri correnti.</p>
+    <p *ngIf="filteredTasks.length === 0">Nessuna attività con i filtri correnti.</p>
 
     <ul *ngIf="filteredTasks.length > 0" class="task-list">
       <li *ngFor="let task of filteredTasks">
@@ -66,8 +80,10 @@
           <div>
             <strong [class.done]="task.done">{{ task.title }}</strong>
             <div class="meta">
-              <span>{{ formatDateShort(task.date) }}</span>
-              <span *ngFor="let tag of task.tags">#{{ tag }}</span>
+              <span class="meta-date">{{ formatDateShort(task.date) }}</span>
+              <span *ngFor="let tag of task.tags" [class]="'tag-pill tag-' + tagAccent(tag)"
+                >#{{ tag }}</span
+              >
             </div>
           </div>
 
@@ -83,7 +99,12 @@
         <form *ngIf="editingTaskId === task.id" class="edit" (ngSubmit)="saveEdit()">
           <input type="text" name="editTitle" [(ngModel)]="editTitle" required />
           <input type="date" name="editDate" [(ngModel)]="editDate" required />
-          <input type="text" name="editTags" [(ngModel)]="editTags" />
+          <input
+            type="text"
+            name="editTags"
+            [(ngModel)]="editTags"
+            placeholder="prenotazione, check-out, Hotel Mare..."
+          />
           <button type="submit">Salva</button>
           <button type="button" (click)="cancelEdit()">Annulla</button>
         </form>

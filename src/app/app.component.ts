@@ -12,7 +12,8 @@ import { TaskStorageService } from './task-storage.service';
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  title = 'Agenda Attivita';
+  title = 'Agenda Hotel';
+  subtitle = 'Gestione prenotazioni e attività — ufficio booking';
 
   tasks: TaskItem[] = [];
   nextId = 1;
@@ -179,6 +180,15 @@ export class AppComponent implements OnInit, OnDestroy {
   get availableTags(): string[] {
     const tags = new Set(this.tasks.flatMap((task) => task.tags));
     return [...tags].sort((a, b) => a.localeCompare(b));
+  }
+
+  tagAccent(tag: string): string {
+    const hues = ['gold', 'teal', 'wine', 'copper', 'forest', 'slate'];
+    let hash = 0;
+    for (let i = 0; i < tag.length; i++) {
+      hash = tag.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return hues[Math.abs(hash) % hues.length];
   }
 
   formatDateShort(value: string): string {

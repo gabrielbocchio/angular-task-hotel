@@ -1,5 +1,29 @@
 :root {
   color-scheme: dark;
+
+  /* Hotel dark palette */
+  --bg-deep: #0c1018;
+  --bg-mid: #121a24;
+  --surface: #1a2430;
+  --surface-raised: #212d3b;
+  --border: #2e3d4f;
+  --border-soft: #243040;
+
+  --text-primary: #ece6dc;
+  --text-secondary: #b8b0a4;
+  --text-muted: #7f8d9c;
+
+  --gold: #c4a06a;
+  --gold-dim: #8a7048;
+  --teal: #4f8a86;
+  --wine: #8e4f62;
+  --copper: #a67a52;
+  --forest: #4a7a5e;
+  --slate: #5a7a9a;
+
+  --accent: var(--gold);
+  --accent-glow: rgba(196, 160, 106, 0.22);
+  --shadow: rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -13,9 +37,11 @@ body {
 }
 
 body {
-  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
   background:
-    radial-gradient(circle at top right, #2f365d 0%, transparent 40%),
-    radial-gradient(circle at top left, #213148 0%, transparent 35%),
-    #151b2f;
+    radial-gradient(ellipse at 85% 0%, rgba(196, 160, 106, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 20%, rgba(79, 138, 134, 0.07) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(142, 79, 98, 0.06) 0%, transparent 50%),
+    linear-gradient(165deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  color: var(--text-primary);
 }
