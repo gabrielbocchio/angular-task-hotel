@@ -33,12 +33,7 @@
 
       <label>
         Tag (separati da virgola)
-        <input
-          type="text"
-          name="tags"
-          [(ngModel)]="formTags"
-          placeholder="prenotazione, check-in, Hotel Centro, manutenzione"
-        />
+        <input type="text" name="tags" [(ngModel)]="formTags" />
       </label>
 
       <button type="submit">Aggiungi</button>
@@ -46,7 +41,7 @@
   </section>
 
   <section class="card card-filters">
-    <h2>Calendario prenotazioni</h2>
+    <h2>Task</h2>
     <div class="filters">
       <label>
         Seleziona un giorno
@@ -99,12 +94,7 @@
         <form *ngIf="editingTaskId === task.id" class="edit" (ngSubmit)="saveEdit()">
           <input type="text" name="editTitle" [(ngModel)]="editTitle" required />
           <input type="date" name="editDate" [(ngModel)]="editDate" required />
-          <input
-            type="text"
-            name="editTags"
-            [(ngModel)]="editTags"
-            placeholder="prenotazione, check-out, Hotel Mare..."
-          />
+          <input type="text" name="editTags" [(ngModel)]="editTags" />
           <button type="submit">Salva</button>
           <button type="button" (click)="cancelEdit()">Annulla</button>
         </form>

@@ -12,7 +12,7 @@ import { TaskStorageService } from './task-storage.service';
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  title = 'Agenda Hotel';
+  title = 'Gregori Hotels Booking Task App';
   subtitle = 'Gestione prenotazioni e attività — ufficio booking';
 
   tasks: TaskItem[] = [];
