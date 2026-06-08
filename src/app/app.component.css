@@ -8,6 +8,31 @@
   padding: 0 1rem 2.5rem;
 }
 
+.storage-note {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #9eb0e0;
+}
+
+.banner {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.banner.info {
+  background: #1e2a4a;
+  border: 1px solid #33456f;
+  color: #c8d4f7;
+}
+
+.banner.error {
+  background: #3a1e28;
+  border: 1px solid #6a3040;
+  color: #ffc9d4;
+}
+
 h1 {
   margin: 0 0 1rem;
   font-size: clamp(1.7rem, 3vw, 2.2rem);

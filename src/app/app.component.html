@@ -1,5 +1,13 @@
 <main class="page">
   <h1>{{ title }}</h1>
+  <p class="storage-note">{{ storageBadge }}</p>
+
+  <p *ngIf="isLoadingTasks" class="banner info">Caricamento attività…</p>
+  <p *ngIf="loadError" class="banner error">{{ loadError }}</p>
+  <p *ngIf="syncError" class="banner error">{{ syncError }}</p>
+  <p *ngIf="loadError && !isLoadingTasks">
+    <button type="button" (click)="reloadTasksFromStorage()">Riprova caricamento</button>
+  </p>
 
   <section class="card">
     <h2>Aggiungi attivita</h2>
